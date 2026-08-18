@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anniversary Surprise</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:'Segoe UI', Arial, sans-serif;
+  background:linear-gradient(135deg,#eaf4ff,#d6eaff,#ffffff);
+  overflow-x:hidden;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  box-sizing:border-box;
+  position:relative;
+  z-index:2;
+}
+
+.card{
+  max-width:450px;
+  width:100%;
+  background:rgba(255,255,255,.96);
+  border-radius:30px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,102,204,.18);
+  box-sizing:border-box;
+}
+
+.screen{
+  display:none;
+}
+
+.screen.active{
+  display:block;
+  animation:fadeIn .7s ease;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+h1{
+  background:linear-gradient(90deg,#0a66ff,#5ab0ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-top:5px;
+}
+
+p{
+  color:#555;
+}
+
+/* BUTTONS */
+
+button{
+  margin-top:15px;
+  padding:13px 25px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,#0a66ff,#5ab0ff);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(10,102,255,.20);
+}
+
+button:hover{
+  transform:scale(1.04);
+}
+
+/* START BUTTON */
+
+#playButton{
+  font-size:18px;
+  padding:15px 30px;
+}
+
+/* CONTINUE BUTTON */
+
+#continueButton{
+  display:none;
+  animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+  100%{transform:scale(1);}
+}
+
+/* PASSWORD */
+
+input{
+  width:85%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid #a6c8ff;
+  margin-top:10px;
+  text-align:center;
+  font-size:17px;
+  outline:none;
+  box-sizing:border-box;
+}
+
+input:focus{
+  border-color:#0a66ff;
+  box-shadow:0 0 0 3px rgba(10,102,255,.12);
+}
+
+#error{
+  color:red;
+  min-height:20px;
+}
+
+/* VIDEOS */
+
+video{
+  width:100%;
+  display:block;
+  border-radius:18px;
+  margin-top:15px;
+  box-sizing:border-box;
+
+  border:3px solid transparent;
+
+  background:
+    linear-gradient(white,white) padding-box,
+    linear-gradient(90deg,#0a66ff,#5ab0ff) border-box;
+
+  box-shadow:0 10px 25px rgba(0,102,204,.15);
+}
+
+/* PHOTO */
+
+.photo-frame{
+  width:150px;
+  height:150px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  padding:6px;
+
+  background:
+  linear-gradient(135deg,#5ab0ff,#d6eaff);
+
+  animation:heartbeat 1.6s infinite;
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+@keyframes heartbeat{
+
+  0%{transform:scale(1);}
+  20%{transform:scale(1.05);}
+  40%{transform:scale(1);}
+  60%{transform:scale(1.08);}
+  80%{transform:scale(1);}
+  100%{transform:scale(1);}
+
+}
+
+/* CONFETTI */
+
+.confetti{
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  z-index:1;
+  opacity:.7;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+  0%{
+    transform:
+    translateY(-10vh)
+    rotate(0deg);
+  }
+
+  100%{
+    transform:
+    translateY(115vh)
+    rotate(360deg);
+  }
+
+}
+
+/* SPARKLES */
+
+.sparkle{
+  position:fixed;
+  bottom:-10px;
+  width:5px;
+  height:5px;
+  background:#5ab0ff;
+  border-radius:50%;
+  opacity:.5;
+  pointer-events:none;
+  animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+
+  0%{
+    transform:translateY(0);
+    opacity:.5;
+  }
+
+  100%{
+    transform:translateY(-105vh);
+    opacity:0;
+  }
+
+}
+
+/* BRAND */
+
+.brand{
+  margin-top:18px;
+  font-size:13px;
+  color:#888;
+}
+
+.brand span{
+  color:#0a66ff;
+  font-weight:bold;
+}
+
+
+/* MOBILE */
+
+@media(max-width:520px){
+
+  .container{
+    padding:12px;
+  }
+
+  .card{
+    padding:18px;
+    border-radius:24px;
+  }
+
+  h1{
+    font-size:26px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+
+<!-- =================================
+     SCREEN 1
+     PLAY LOCK VIDEO
+================================== -->
+
+<div
+class="screen active"
+id="videoScreen">
+
+<h1>💙 Anniversary Surprise</h1>
+
+<p>
+A special surprise is waiting for you...
+</p>
+
+<button
+id="playButton"
+onclick="playLockVideo()">
+
+▶ Play Surprise
+
+</button>
+
+
+<video
+id="lockVideo"
+playsinline
+preload="auto"
+style="display:none;">
+
+<source
+src="lock-video.mp4"
+type="video/mp4">
+
+</video>
+
+
+<button
+id="continueButton"
+onclick="showPassword()">
+
+Continue 💙
+
+</button>
+
+</div>
+
+
+
+<!-- =================================
+     SCREEN 2
+     PASSWORD
+================================== -->
+
+<div
+class="screen"
+id="passwordScreen">
+
+<h1>🔐 One More Step</h1>
+
+<p>
+Enter the password to unlock your surprise.
+</p>
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Enter password"
+autocomplete="off">
+
+<br>
+
+<button onclick="unlock()">
+
+Unlock 💙
+
+</button>
+
+<p id="error"></p>
+
+</div>
+
+
+
+<!-- =================================
+     SCREEN 3
+     ANNIVERSARY CONTENT
+================================== -->
+
+<div
+class="screen"
+id="contentScreen">
+
+<h1>
+Happy 3rd Anniversary 💍
+</h1>
+
+
+<div class="photo-frame">
+
+<img
+src="photo.jpg"
+alt="Anniversary Photo">
+
+</div>
+
+
+<video
+id="anniversaryVideo"
+controls
+playsinline
+preload="auto">
+
+<source
+src="video.mp4"
+type="video/mp4">
+
+</video>
+
+
+<div class="brand">
+
+Created by
+<span>
+Limitless Graphics by Thea
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+</div>
+
+
+<script>
+
+/* ===============================
+   PASSWORD
+================================ */
+
+const correctPassword = "3years";
+
+
+/* ===============================
+   LOCK VIDEO
+================================ */
+
+const lockVideo =
+document.getElementById("lockVideo");
+
+const playButton =
+document.getElementById("playButton");
+
+const continueButton =
+document.getElementById("continueButton");
+
+
+function playLockVideo(){
+
+  /*
+  User pressed the button,
+  so browser allows sound.
+  */
+
+  playButton.style.display="none";
+
+  lockVideo.style.display="block";
+
+  lockVideo.muted=false;
+
+  lockVideo.volume=1;
+
+  lockVideo.currentTime=0;
+
+  lockVideo.play();
+
+}
+
+
+/* ===============================
+   WHEN LOCK VIDEO FINISHES
+================================ */
+
+lockVideo.addEventListener(
+"ended",
+function(){
+
+  /*
+  Keep video visible,
+  then show Continue button.
+  */
+
+  continueButton.style.display="inline-block";
+
+}
+
+);
+
+
+/* ===============================
+   CONTINUE TO PASSWORD
+================================ */
+
+function showPassword(){
+
+  document
+  .getElementById("videoScreen")
+  .classList.remove("active");
+
+
+  document
+  .getElementById("passwordScreen")
+  .classList.add("active");
+
+
+  setTimeout(function(){
+
+    document
+    .getElementById("passwordInput")
+    .focus();
+
+  },300);
+
+}
+
+
+/* ===============================
+   PASSWORD UNLOCK
+================================ */
+
+function unlock(){
+
+  const input =
+  document
+  .getElementById("passwordInput")
+  .value
+  .trim();
+
+
+  const error =
+  document.getElementById("error");
+
+
+  if(input === correctPassword){
+
+    error.innerText="";
+
+
+    /* HIDE PASSWORD */
+
+    document
+    .getElementById("passwordScreen")
+    .classList.remove("active");
+
+
+    /* SHOW SURPRISE */
+
+    document
+    .getElementById("contentScreen")
+    .classList.add("active");
+
+
+    /* PLAY SECOND VIDEO */
+
+    const anniversaryVideo =
+    document.getElementById(
+      "anniversaryVideo"
+    );
+
+
+    anniversaryVideo.currentTime=0;
+
+    anniversaryVideo.muted=false;
+
+    anniversaryVideo.volume=1;
+
+
+    anniversaryVideo
+    .play()
+    .catch(function(){
+
+      /*
+      If browser blocks autoplay,
+      video controls are available
+      for the user to press Play.
+      */
+
+    });
+
+
+  }else{
+
+    error.innerText=
+    "Wrong password. Try again.";
+
+    document
+    .getElementById("passwordInput")
+    .value="";
+
+  }
+
+}
+
+
+/* ===============================
+   ENTER KEY
+================================ */
+
+document
+.getElementById("passwordInput")
+.addEventListener(
+"keydown",
+function(e){
+
+  if(e.key === "Enter"){
+
+    unlock();
+
+  }
+
+});
+
+
+/* ===============================
+   CONFETTI
+================================ */
+
+const items=[
+"💙",
+"✨",
+"🤍",
+"💫"
+];
+
+
+function createConfetti(){
+
+  const el=
+  document.createElement("div");
+
+  el.className="confetti";
+
+  el.innerHTML=
+  items[
+  Math.floor(
+  Math.random()*items.length
+  )
+  ];
+
+
+  if(Math.random()<0.5){
+
+    el.style.left=
+    (Math.random()*20)+"vw";
+
+  }else{
+
+    el.style.left=
+    (80+Math.random()*20)+"vw";
+
+  }
+
+
+  el.style.animationDuration=
+  (4+Math.random()*2)+"s";
+
+
+  el.style.fontSize=
+  (15+Math.random()*15)+"px";
+
+
+  document.body.appendChild(el);
+
+
+  setTimeout(function(){
+
+    el.remove();
+
+  },6500);
+
+}
+
+
+setInterval(
+createConfetti,
+400
+);
+
+
+/* ===============================
+   SPARKLES
+================================ */
+
+function createSparkle(){
+
+  const el=
+  document.createElement("div");
+
+  el.className="sparkle";
+
+
+  if(Math.random()<0.5){
+
+    el.style.left=
+    (Math.random()*22)+"vw";
+
+  }else{
+
+    el.style.left=
+    (78+Math.random()*22)+"vw";
+
+  }
+
+
+  document.body.appendChild(el);
+
+
+  setTimeout(function(){
+
+    el.remove();
+
+  },5000);
+
+}
+
+
+setInterval(
+createSparkle,
+300
+);
+
+</script>
+
+</body>
+</html>
